@@ -41,7 +41,7 @@
   <Border Grid.Row="2" BorderBrush="#2B332D" BorderThickness="0,1,0,0" Padding="30,0"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="&#xE8B7;" FontFamily="Segoe Fluent Icons" Foreground="#8C9E91" VerticalAlignment="Center"/><StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="11,0,12,0"><TextBlock Text="SAVING TO" Foreground="#7E9084" FontSize="9"/><TextBlock x:Name="FolderText" Text="./scrapped" FontSize="11" Foreground="#C4D0C8" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/></StackPanel><Button Grid.Column="2" Content="Open folder  ↗" FontSize="11" Background="Transparent" BorderThickness="0" Padding="8,8" Click="OpenFolder_Click"/></Grid></Border>
   <StackPanel Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center">
    <TextBlock Text="Karmikal Apps © 2026" HorizontalAlignment="Center" Foreground="#819588" FontSize="11"/>
-   <TextBlock Text="v1.100a" HorizontalAlignment="Center" Foreground="#819588" FontSize="10" Margin="0,3,0,0"/>
+   <TextBlock Text="v1.200a" HorizontalAlignment="Center" Foreground="#819588" FontSize="10" Margin="0,3,0,0"/>
   </StackPanel>
   <Grid x:Name="SettingsOverlay" Grid.RowSpan="4" Background="#DD0B100D" Visibility="Collapsed">
    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" VerticalContentAlignment="Center" Margin="0,20">

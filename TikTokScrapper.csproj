@@ -9,10 +9,10 @@
     <RootNamespace>TikTokScrapper</RootNamespace>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.100.0</Version>
-    <AssemblyVersion>1.100.0.0</AssemblyVersion>
-    <FileVersion>1.100.0.4</FileVersion>
-    <InformationalVersion>v1.100a</InformationalVersion>
+    <Version>1.200.0</Version>
+    <AssemblyVersion>1.200.0.0</AssemblyVersion>
+    <FileVersion>1.200.0.0</FileVersion>
+    <InformationalVersion>v1.200a</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Authors>Karmikal Apps</Authors>
     <Company>Karmikal Apps</Company>

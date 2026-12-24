@@ -6,7 +6,7 @@
 
 <p align="center">
   Download videos, photo posts, and avatars.<br>
-  <strong>v1.100a</strong> · Windows x64<br>
+  <strong>v1.200a</strong> · Windows x64<br>
   By <strong>Karmikal Apps</strong>
 </p>
 
@@ -165,7 +165,7 @@ Interface previews can be exported with `--render-preview <folder>`. This mode r
 
 Commit the contents of `source/` as the repository root, including `.gitignore`, `README.md`, `THIRD-PARTY-NOTICES.md`, the project file, XAML/C# files, assets, scripts, and tests. Build outputs, executable binaries, local settings, downloads, and cookies should not be committed.
 
-For a release, create the version tag **v1.100a** and attach **TikTok Scrapper.exe** as a binary asset. You may also attach the portable Windows x64 ZIP, which includes the engine and user documentation without the source tree. Users can choose the executable directly instead of downloading the repository.
+For a release, create the version tag **v1.200a** and attach **TikTok Scrapper.exe** as a binary asset. You may also attach the portable Windows x64 ZIP, which includes the engine and user documentation without the source tree. Users can choose the executable directly instead of downloading the repository.
 
 ## License and use
 
