@@ -11,7 +11,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>1.100.0</Version>
     <AssemblyVersion>1.100.0.0</AssemblyVersion>
-    <FileVersion>1.100.0.3</FileVersion>
+    <FileVersion>1.100.0.4</FileVersion>
     <InformationalVersion>v1.100a</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Authors>Karmikal Apps</Authors>

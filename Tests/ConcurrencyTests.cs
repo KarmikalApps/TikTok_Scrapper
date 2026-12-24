@@ -7,12 +7,12 @@ internal static class ConcurrencyTests
     public static async Task RunAsync(string root, ProfileUrl profile, Action<bool, string> check)
     {
         check(new AppSettings(root).DownloadLimit == 3 && JsonSerializer.Deserialize<AppSettings>("{\"SaveFolder\":\"C:/test\"}")!.DownloadLimit == 3, "parallelism defaults to three for new and upgraded settings");
-        check(new AppSettings(root, ConcurrentDownloads: -2).DownloadLimit == 1 && new AppSettings(root, ConcurrentDownloads: 99).DownloadLimit == 10, "invalid stored parallelism is bounded to one through ten");
+        check(new AppSettings(root, ConcurrentDownloads: -2).DownloadLimit == 1 && new AppSettings(root, ConcurrentDownloads: 99).DownloadLimit == 15, "invalid stored parallelism is bounded to one through fifteen");
         check(JsonSerializer.Deserialize<AppSettings>(JsonSerializer.Serialize(new AppSettings(root, ConcurrentDownloads: 7)))!.DownloadLimit == 7, "selected parallelism survives settings serialization");
-        foreach (var limit in new[] { 1, 3, 10 })
+        foreach (var limit in new[] { 1, 3, 10, 15 })
         {
             var folder = Path.Combine(root, "parallel-" + limit);
-            var runner = new ControlledRunner(12, limit);
+            var runner = new ControlledRunner(18, limit);
             var updates = new ConcurrentQueue<DownloadProgress>();
             using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
             var download = new DownloadService(runner).DownloadAsync(profile, new(folder, ConcurrentDownloads: limit), "unused", new ImmediateProgress(updates.Enqueue), _ => { }, timeout.Token);
@@ -20,7 +20,7 @@ internal static class ConcurrencyTests
             check(runner.Peak == limit && !download.IsCompleted, $"{limit} post slots are active concurrently without completing early");
             runner.Release.TrySetResult();
             var result = await download;
-            check(result.Total == 12 && result.Downloaded == 12 && result.Skipped == 0 && runner.Peak <= limit && runner.Active == 0, $"limit {limit}: exact totals and all workers joined");
+            check(result.Total == 18 && result.Downloaded == 18 && result.Skipped == 0 && runner.Peak <= limit && runner.Active == 0, $"limit {limit}: exact totals and all workers joined");
             var snapshots = updates.Where(p => p.Phase == "download").ToArray();
             check(snapshots.All(p => p.Completed + p.Failed == p.Processed && p.Processed + p.Fraction <= p.Total + .0001 && p.ActivePosts <= limit) &&
                   snapshots.Zip(snapshots.Skip(1)).All(pair => pair.First.Completed <= pair.Second.Completed), $"limit {limit}: combined progress is consistent and completed count never regresses");

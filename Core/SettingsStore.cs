@@ -6,7 +6,7 @@ namespace TikTokScrapper.Core;
 public sealed record AppSettings(string SaveFolder, string? CookiesFile = null, bool NotifyWhenFinished = false, int ConcurrentDownloads = 3)
 {
     [System.Text.Json.Serialization.JsonIgnore]
-    public int DownloadLimit => Math.Clamp(ConcurrentDownloads, 1, 10);
+    public int DownloadLimit => Math.Clamp(ConcurrentDownloads, 1, 15);
 }
 
 public static class SettingsStore

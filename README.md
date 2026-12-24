@@ -21,7 +21,7 @@ The application is developed with C# and WPF and uses yt-dlp as its download eng
 ## Features
 
 - Profile-link validation before starting a download.
-- Adjustable concurrent post downloads: 1–10, with 3 enabled by default.
+- Adjustable concurrent post downloads: 1–15, with 3 enabled by default.
 - Combined progress and completed-file counts across all active downloads.
 - Every available slideshow image, numbered in slide order using TikTok's full image URLs rather than preview thumbnails.
 - The profile avatar saved as `_profile.jpeg` in the same profile folder.
@@ -91,7 +91,7 @@ Files with other names are not removed. Changing the save location applies to fu
 
 **Save location:** Choose the destination in Settings, or use **Reset to ./scrapped** to restore the default.
 
-**Concurrent downloads:** Use the slider to select 1–10 active posts, then save settings. The default is 3, including after upgrading from an older build. Select 1 for sequential downloads. Each photo post occupies one slot and saves its slides in order; the avatar is handled before the post queue. Increasing the value allows more transfers at once, but actual speed depends on your connection and TikTok's response. Cancel stops all workers and completion is shown only after all workers finish.
+**Concurrent downloads:** Use the slider to select 1–15 active posts, then save settings. The default is 3, including after upgrading from an older build. Select 1 for sequential downloads. Each photo post occupies one slot and saves its slides in order; the avatar is handled before the post queue. Increasing the value allows more transfers at once, but actual speed depends on your connection and TikTok's response. Cancel stops all workers and completion is shown only after all workers finish.
 
 **Completion alert:** Enable **Play a ding and show a notification when downloads finish**, then save settings. It is off by default, including when upgrading from an older build. When enabled, the app plays a system ding and requests a native Windows notification after a completed run, including one with failed files. Cancellations and runs stopped before completion remain quiet. This works while the app is minimized; Windows notification settings and system volume can suppress the banner or sound.
 
@@ -137,7 +137,7 @@ dotnet run --project .\Tests\TikTokScrapper.Tests.csproj -c Release
 dotnet run --project .\Tests\Ui\TikTokScrapper.UiTests.csproj -c Release
 ```
 
-The tests cover profile validation, mixed video/photo posts, ordered image filenames, HTTP responses, concurrency limits of 1/3/10, combined progress, isolated cookie files, skipping completed media, retrying missing files, cancellation of all active workers, and temporary-file cleanup. The build also runs an offline compatibility fixture through the actual bundled yt-dlp executable to verify the photo extractor's profile listing and single-post metadata. To run that fixture manually, append `-- --engine .\tools\yt-dlp.exe` to the core test command. Offscreen WPF checks cover URL text/caret layout, the slider's range/default/value display, and JPEG avatar conversion; they do not open a window or take desktop focus.
+The tests cover profile validation, mixed video/photo posts, ordered image filenames, HTTP responses, concurrency limits of 1/3/10/15, combined progress, isolated cookie files, skipping completed media, retrying missing files, cancellation of all active workers, and temporary-file cleanup. The build also runs an offline compatibility fixture through the actual bundled yt-dlp executable to verify the photo extractor's profile listing and single-post metadata. To run that fixture manually, append `-- --engine .\tools\yt-dlp.exe` to the core test command. Offscreen WPF checks cover URL text/caret layout, the slider's range/default/value display, and JPEG avatar conversion; they do not open a window or take desktop focus.
 
 ### Project layout
 

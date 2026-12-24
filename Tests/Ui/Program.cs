@@ -74,8 +74,8 @@ internal static class Program
         if (checkbox.IsChecked != false) throw new Exception("Completion notification checkbox must default to off.");
         Console.WriteLine("PASS completion notification checkbox defaults to off."); checks++;
         var concurrency = (Slider)settingsWindow.FindName("ConcurrentDownloadsSlider");
-        if (concurrency.Minimum != 1 || concurrency.Maximum != 10 || concurrency.Value != 3 || !concurrency.IsSnapToTickEnabled || concurrency.TickFrequency != 1)
-            throw new Exception("Concurrency slider must default to three and snap to integers from one through ten.");
+        if (concurrency.Minimum != 1 || concurrency.Maximum != 15 || concurrency.Value != 3 || !concurrency.IsSnapToTickEnabled || concurrency.TickFrequency != 1)
+            throw new Exception("Concurrency slider must default to three and snap to integers from one through fifteen.");
         Console.WriteLine("PASS concurrent-download slider range and default."); checks++;
         concurrency.Value = 7;
         settingsWindow.UpdateLayout();
